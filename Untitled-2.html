@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RONITFLIX - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary-red: #E50914;
+            --bg-black: #141414;
+            --text-white: #ffffff;
+            --hover-scale: 1.1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation --- */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.5s;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .nav.black-bg {
+            background-color: var(--bg-black);
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', cursive;
+            color: var(--primary-red);
+            font-size: 30px;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            color: #e5e5e5;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b3b3b3;
+        }
+
+        /* --- Hero / Billboard Section --- */
+        .banner {
+            height: 85vh;
+            position: relative;
+            background-image: url('Kendrick.jpg'); /* Using your Kendrick image as the hero */
+            background-size: cover;
+            background-position: center top;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(20,20,20,0) 0%, rgba(20,20,20,0.6) 60%, var(--bg-black) 100%);
+        }
+
+        .banner-content {
+            position: absolute;
+            bottom: 35%;
+            left: 4%;
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        .banner-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 80px;
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-desc {
+            font-size: 1.2rem;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .banner-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-play {
+            background-color: white;
+            color: black;
+        }
+
+        .btn-info {
+            background-color: rgba(109, 109, 110, 0.7);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        /* --- Tech Stack Badge --- */
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .tech-badge {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid #666;
+            padding: 2px 8px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        /* --- Rows --- */
+        .row {
+            padding: 20px 0 40px 4%;
+            position: relative;
+            z-index: 20;
+            margin-top: -150px; /* Pull first row up into banner */
+        }
+        
+        .row:not(:first-child) {
+            margin-top: 0;
+        }
+
+        .row h2 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .row-posters {
+            display: flex;
+            overflow-y: hidden;
+            overflow-x: scroll;
+            padding: 20px 0;
+            scroll-behavior: smooth;
+        }
+
+        .row-posters::-webkit-scrollbar {
+            display: none; /* Hide scrollbar */
+        }
+
+        .poster {
+            width: 220px; /* Netflix Standard Width */
+            margin-right: 10px;
+            transition: transform 450ms;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0; /* Prevents shrinking */
+        }
+
+        .poster img {
+            width: 100%;
+            height: 330px; /* Poster Aspect Ratio */
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Netflix Hover Animation */
+        .poster:hover {
+            transform: scale(var(--hover-scale));
+            z-index: 100;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+        }
+
+        /* Landscape posters for different look */
+        .row-large .poster {
+            width: 350px;
+        }
+        .row-large .poster img {
+            height: 196px; /* 16:9 Aspect Ratio */
+        }
+
+        /* Footer */
+        .footer {
+            padding: 50px 4%;
+            color: #808080;
+            font-size: 13px;
+            text-align: center;
+        }
+        
+        /* --- Modal (Bio) --- */
+        .about-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: #181818;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            text-align: left;
+            position: relative;
+            color: #fff;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-tech {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 24px;
+        }
+
+        /* --- NEW: Image Preview Modal (Lightbox) --- */
+        .image-preview-modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 3000; /* Sit on top of everything including navbar */
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0,0,0); /* Fallback color */
+            background-color: rgba(0,0,0,0.95); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* Modal Image */
+        .preview-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.2);
+            animation-name: zoom;
+            animation-duration: 0.4s;
+        }
+
+        /* Zoom Animation */
+        @keyframes zoom {
+            from {transform:scale(0)}
+            to {transform:scale(1)}
+        }
+
+        /* The Close Button for Image */
+        .close-preview {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            z-index: 3001;
+            cursor: pointer;
+        }
+
+        .close-preview:hover,
+        .close-preview:focus {
+            color: var(--primary-red);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="nav" id="nav">
+        <a href="#" class="nav-logo">RONIT.DESIGN</a>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Graphic Design</a>
+            <a href="#">Manipulations</a>
+            <a href="#">My List</a>
+        </div>
+        <div style="font-size: 20px;">
+            <i class="fas fa-search" style="margin-right: 20px;"></i>
+            <i class="fas fa-bell" style="margin-right: 20px;"></i>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile" style="width: 30px; border-radius: 4px; vertical-align: middle;">
+        </div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+            <div class="tech-stack">
+                <span class="tech-badge">Photoshop</span>
+                <span class="tech-badge">Affinity</span>
+                <span class="tech-badge">Canva</span>
+                <span class="tech-badge">AI Integration</span>
+            </div>
+            <h1 class="banner-title">THE DESIGNER</h1>
+            <p class="banner-desc">
+                <strong>Ronit Hiradhar</strong> (18) is a visual storyteller redefining the canvas. 
+                Using a fusion of advanced tools and AI, he creates graphics that blur the line between reality and imagination.
+            </p>
+            <div class="banner-buttons">
+                <button class="btn btn-play" onclick="window.scrollTo({top: 800, behavior: 'smooth'})">
+                    <i class="fas fa-play"></i> View Work
+                </button>
+                <button class="btn btn-info" onclick="openModal()">
+                    <i class="fas fa-info-circle"></i> More About Ronit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div class="row">
+            <h2>Trending Now</h2>
+            <div class="row-posters">
+                <div class="poster"><img src="D:\NetDesign\Darlings.png" alt="Darlings"></div>
+                <div class="poster"><img src="D:\NetDesign\Madhubala.png" alt="Madhubala"></div>
+                <div class="poster"><img src="D:\NetDesign\Rekha 1.0.png" alt="Rekha"></div>
+                <div class="poster"><img src="D:\NetDesign\Statue of Liberty.png" alt="Statue"></div>
+                <div class="poster"><img src="D:\NetDesign\Kendrick.png" alt="Kendrick"></div>
+                <div class="poster"><img src="D:\NetDesign\Chaar Diwari Exposure.png" alt="Chaar Diwari"></div>
+            </div>
+        </div>
+
+        <div class="row row-large">
+            <h2>Editorial & Typography</h2>
+            <div class="row-posters">
+                <div class="poster"><img src="D:\NetDesign\Design.png" alt="Design Quote"></div>
+                <div class="poster"><img src="D:\NetDesign\Anti.Dot.png" alt="Anti Dot Logo"></div>
+                <div class="poster"><img src="D:\NetDesign\505.png" alt="505 Art"></div>
+                <div class="poster"><img src="D:\NetDesign\Anti.Dot Traditional.png" alt="Anti Dot Trad"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <h2>Visual Manipulations</h2>
+            <div class="row-posters">
+                 <div class="poster"><img src="D:\NetDesign\Statue of Liberty.png" alt="Statue"></div>
+                 <div class="poster"><img src="D:\NetDesign\Madhubala.png" alt="Madhubala"></div>
+                 <div class="poster"><img src="D:\NetDesign\Chaar Diwari Exposure.png" alt="Chaar Diwari"></div>
+                 <div class="poster"><img src="D:\NetDesign\Rekha 1.0.png" alt="Rekha"></div>
+                 <div class="poster"><img src="D:\NetDesign\Darlings.png" alt="Darlings"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="about-modal" id="aboutModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 style="font-family: 'Bebas Neue'; font-size: 40px; color: var(--primary-red);">About Ronit</h2>
+            <p style="margin-top: 15px; line-height: 1.6;">
+                Hi, I'm Ronit Hiradhar. I am an 18-year-old Graphic Designer with a passion for creating impactful visuals.
+                <br><br>
+                I specialize in manipulating reality through digital art. My workflow is a hybrid of traditional editing software and cutting-edge AI tools to achieve unique textures and compositions.
+            </p>
+            <div class="modal-tech">
+                <i class="fab fa-adobe" title="Adobe Suite"></i>
+                <i class="fas fa-pencil-ruler" title="Affinity"></i>
+                <i class="fas fa-robot" title="AI Tools"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="imagePreviewModal" class="image-preview-modal">
+        <span class="close-preview" onclick="closeImageModal()">&times;</span>
+        <img class="preview-content" id="img01">
+    </div>
+
+    <div class="footer">
+        <p>Questions? Call 000-000-0000</p>
+        <p style="margin-top:10px;">© 2024 Ronit Hiradhar Design Portfolio</p>
+    </div>
+
+    <script>
+        // Navbar Scroll Effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('black-bg');
+            } else {
+                nav.classList.remove('black-bg');
+            }
+        });
+
+        // --- Bio Modal Functions ---
+        function openModal() {
+            document.getElementById('aboutModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('aboutModal').style.display = 'none';
+        }
+
+        // --- NEW: Image Popup Functions ---
+        const imageModal = document.getElementById("imagePreviewModal");
+        const modalImg = document.getElementById("img01");
+        
+        // Select all images that are inside a div with class 'poster'
+        const posters = document.querySelectorAll('.poster img');
+
+        // Loop through all images and add click event
+        posters.forEach(img => {
+            img.addEventListener('click', function() {
+                imageModal.style.display = "flex"; // Show modal
+                modalImg.src = this.src; // Set the modal image source to the clicked image source
+                document.body.style.overflow = "hidden"; // Stop background scrolling
+            });
+        });
+
+        function closeImageModal() {
+            imageModal.style.display = "none";
+            document.body.style.overflow = "auto"; // Re-enable background scrolling
+        }
+
+        // --- Close modals if clicking outside content box ---
+        window.onclick = function(event) {
+            const bioModal = document.getElementById('aboutModal');
+            const imgModal = document.getElementById('imagePreviewModal');
+            
+            if (event.target == bioModal) {
+                bioModal.style.display = "none";
+            }
+            if (event.target == imgModal) {
+                imgModal.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+    </script>
+</body>
+</html>
